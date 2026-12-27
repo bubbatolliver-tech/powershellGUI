@@ -1,0 +1,25 @@
+# Local build and test output
+*.exe
+*.pdb
+*.zip
+*.png
+check.txt
+native.txt
+simulation.xml
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Personal settings, backups and diagnostics
+preferences.txt
+buttons.xml
+engine.txt
+GPO-Backups/
+.env
+.env.*
+*.log
+*.evtx
+*.pfx
+*.key

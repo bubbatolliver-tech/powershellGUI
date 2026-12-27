@@ -1,0 +1,290 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="powershellGUI 3.0   ·   PowerShell Admin Console" Width="1340" Height="862" MinWidth="890" MinHeight="620" WindowStartupLocation="CenterScreen" Background="#F4F7FB" FontFamily="Segoe UI" FontSize="14" Foreground="#142A45" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+<Window.Resources>
+ <Style TargetType="Button">
+  <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+  <Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="11,6"/><Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="Foreground" Value="#254261"/>
+  <Setter Property="Template"><Setter.Value>
+   <ControlTemplate TargetType="Button">
+    <Border x:Name="Box" CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}">
+     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#70A9F8"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#4095F9"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".68"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".5"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate>
+  </Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TextBox"><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="7,4"/><Setter Property="BorderBrush" Value="#CBD8EA"/><Setter Property="Foreground" Value="#162B47"/></Style>
+ <Style x:Key="ConsoleBtn" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Foreground" Value="#D3E2F7"/><Setter Property="FontSize" Value="13"/><Setter Property="Padding" Value="9,4"/></Style>
+</Window.Resources>
+<Grid Background="#F4F7FB">
+ <Grid.ColumnDefinitions><ColumnDefinition Width="226"/><ColumnDefinition/></Grid.ColumnDefinitions>
+ <Border Background="#10233F">
+  <DockPanel Margin="11,18,11,11">
+   <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="10,0,0,12">
+    <Image Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding Icon, RelativeSource={RelativeSource AncestorType=Window}}"/>
+    <StackPanel Margin="9,-3,0,0"><TextBlock Text="powershellGUI" FontSize="19" FontWeight="SemiBold" Foreground="White"/><TextBlock Text="Admin Console  3.0" FontSize="12" Foreground="#ADC5E7"/></StackPanel>
+   </StackPanel>
+   <Border BorderBrush="#304661" BorderThickness="0,1,0,0" Padding="9,13,4,3" DockPanel.Dock="Bottom">
+    <StackPanel><TextBlock Name="Account" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" Foreground="White"/><TextBlock Name="Mode" FontSize="12" Margin="0,3,0,0" Foreground="#A6C0E3"/>
+     <ComboBox Name="EngineChoice" AutomationProperties.Name="PowerShell engine" FontSize="13" Margin="0,9,0,1" Padding="8,5" VerticalContentAlignment="Center" MinHeight="30" Foreground="#183552" Background="#EEF4FE" BorderBrush="#BBCFEA"/>
+    </StackPanel>
+   </Border>
+   <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Name="Nav"/></ScrollViewer>
+  </DockPanel>
+ </Border>
+ <Grid Grid.Column="1">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*" MinHeight="100"/><RowDefinition Height="6"/><RowDefinition Height="246" MinHeight="128"/></Grid.RowDefinitions>
+  <Border Background="White" BorderBrush="#DFE6F1" BorderThickness="0,0,0,1" Padding="25,13">
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="1.46*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel><TextBlock Text="DOMAIN" FontWeight="SemiBold" Foreground="#607592" FontSize="11"/><TextBlock Name="Domain" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,3,10,0"/></StackPanel>
+    <StackPanel Grid.Column="1"><TextBlock Text="DOMAIN CONTROLLER" FontWeight="SemiBold" Foreground="#607592" FontSize="11"/><TextBlock Name="Server" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,3,10,0"/></StackPanel>
+    <StackPanel Grid.Column="2" Orientation="Horizontal">
+    <Button Name="Assistant" Content="Ask offline" Background="#205DCA" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" ToolTip="Find a command in plain English, entirely offline"/>
+    <Button Name="NewButton" Content="+ Button" Margin="7,0" Background="#E3EDFF" Foreground="#1656B8" FontWeight="SemiBold" VerticalAlignment="Center" ToolTip="Save a trusted PowerShell command"/>
+    <Button Name="Target" Grid.Column="2" Content="Edit target" Background="#F1F6FF" Foreground="#1656B8" FontWeight="SemiBold" BorderBrush="#D1E1F8" VerticalAlignment="Center"/></StackPanel>
+   </Grid>
+  </Border>
+  <DockPanel Grid.Row="1" Margin="25,15,25,13">
+   <Border DockPanel.Dock="Right" Background="White" CornerRadius="8" BorderBrush="#D7E1EF" BorderThickness="1" Width="223" Height="37">
+    <DockPanel>
+     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Foreground="#64809F" VerticalAlignment="Center" Margin="12,0,0,0"/>
+     <Button Name="ClearSearch" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" Content="&#xE711;" FontSize="11" Visibility="Collapsed" ToolTip="Clear search"/>
+     <Grid><TextBlock Name="Hint" Text="Search commands" Foreground="#698099" VerticalAlignment="Center" Margin="9,0"/><TextBox Name="Search" Background="Transparent" BorderThickness="0" ToolTip="Search by task or cmdlet  (Ctrl+F)"/></Grid>
+    </DockPanel>
+   </Border>
+   <StackPanel><TextBlock Name="Heading" FontSize="25" FontWeight="SemiBold"/><TextBlock Name="Sub" Foreground="#596E89" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,3,8,0"/></StackPanel>
+  </DockPanel>
+  <ScrollViewer Name="Scroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="20,0,15,5">
+   <StackPanel><TextBlock Name="Empty" Margin="8,14" TextWrapping="Wrap" Foreground="#516886"/><UniformGrid Name="Tiles" Columns="2"/></StackPanel>
+  </ScrollViewer>
+  <GridSplitter Grid.Row="3" Background="Transparent" HorizontalAlignment="Stretch" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" Cursor="SizeNS"/>
+  <Border Grid.Row="4" CornerRadius="12" Background="#102039" Margin="25,0,25,19">
+   <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <DockPanel Margin="15,8,8,7">
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+      <Button Name="Stop" Content="Stop" Visibility="Collapsed" Foreground="#FFB2A0" Style="{StaticResource ConsoleBtn}"/>
+      <Button Name="Copy" Content="Copy" Style="{StaticResource ConsoleBtn}" ToolTip="Copy the output"/>
+      <Button Name="Save" Content="Save" Style="{StaticResource ConsoleBtn}" ToolTip="Save the output to a text file"/>
+      <Button Name="Expand" Content="&#xE740;" FontFamily="Segoe MDL2 Assets" Style="{StaticResource ConsoleBtn}" ToolTip="Expand or restore output"/>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Ellipse Name="Led" Fill="#5BD7B7" Height="8" Width="8"/><TextBlock Name="State" Foreground="White" Margin="9,0" FontWeight="SemiBold"/><TextBlock Name="Elapsed" Foreground="#A9BFD9" FontSize="12" VerticalAlignment="Center"/></StackPanel>
+    </DockPanel>
+    <Border Grid.Row="1" Background="#1B3150" Padding="13,5,9,5">
+     <DockPanel><Button Name="CmdCopy" DockPanel.Dock="Right" Style="{StaticResource ConsoleBtn}" Content="Copy command"/>
+      <TextBox Name="Preview" BorderThickness="0" IsReadOnly="True" Background="Transparent" Foreground="#95D5FF" VerticalContentAlignment="Center" FontFamily="Consolas" FontSize="13" Padding="0,0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" MaxHeight="58"/>
+     </DockPanel>
+    </Border>
+    <TextBox Name="Output" Grid.Row="2" Background="Transparent" Foreground="#E2ECFC" FontSize="14" FontFamily="Consolas" IsReadOnly="True" VerticalContentAlignment="Top" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Padding="15,10" BorderThickness="0" SelectionBrush="#4077C0"/>
+   </Grid>
+  </Border>
+  <Grid Name="DirectoryView" Grid.Row="1" Grid.RowSpan="4" Background="#F4F7FB" Visibility="Collapsed" Margin="0" Panel.ZIndex="20">
+   <Grid Margin="24,19,24,20">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Margin="0,0,0,16">
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button Name="FindAccount" Content="Find by username" Background="#DFEBFF" Foreground="#134B9F" FontWeight="SemiBold" Margin="0,0,8,0" Padding="11,8" ToolTip="Look up Windows sessions by logon name"/>
+      <Button Name="ManualDesktop" Content="Enter a host" Background="White" BorderBrush="#CDD9EB" Margin="0,0,9,0" Padding="13,8" ToolTip="Open Remote Desktop by name or IPv4 address"/>
+      <Button Name="SyncComputers" Background="#205DCA" Foreground="White" FontWeight="SemiBold" Padding="14,8" ToolTip="Reload from Active Directory (F5)">
+       <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Name="SyncText" Text="Refresh"/></StackPanel>
+      </Button>
+     </StackPanel>
+     <StackPanel><TextBlock Text="AD computers" FontSize="26" FontWeight="SemiBold"/><TextBlock Name="DirectorySummary" Foreground="#566E8C" FontSize="13" Margin="0,4,6,0" TextTrimming="CharacterEllipsis"/></StackPanel>
+    </DockPanel>
+    <Grid Grid.Row="1" Margin="0,0,0,13">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <Border Background="White" BorderBrush="#CFDCEC" BorderThickness="1" CornerRadius="8" Height="40">
+      <DockPanel>
+       <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Foreground="#577494" VerticalAlignment="Center" Margin="13,0,1,0"/>
+       <Button Name="ClearDirectory" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" Content="&#xE711;" ToolTip="Clear search" Visibility="Collapsed" FontSize="12"/>
+       <Grid><TextBlock Name="DirectoryHint" Foreground="#617894" Margin="10,0,0,0" Text="Search by computer, DNS name, OS or OU" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        <TextBox Name="ComputerSearch" Background="Transparent" BorderThickness="0" MaxLength="256" ToolTip="Filter the computer list (Ctrl+F)"/>
+       </Grid>
+      </DockPanel>
+     </Border>
+     <StackPanel Orientation="Horizontal" Grid.Column="1" Margin="11,0,0,0">
+      <ComboBox Name="OsFilter" Width="129" Height="36" SelectedIndex="0" VerticalContentAlignment="Center" ToolTip="Filter by operating system">
+       <ComboBoxItem>All systems</ComboBoxItem><ComboBoxItem>Servers</ComboBoxItem><ComboBoxItem>Workstations</ComboBoxItem><ComboBoxItem>Other / unknown</ComboBoxItem>
+      </ComboBox>
+      <CheckBox Name="OnlyEnabled" VerticalAlignment="Center" Margin="14,0,0,0" VerticalContentAlignment="Center" Content="Enabled only" Foreground="#254669"/>
+     </StackPanel>
+    </Grid>
+    <Border Grid.Row="2" CornerRadius="10" Background="White" BorderBrush="#D9E3F0" BorderThickness="1" Padding="1">
+     <Grid>
+      <DataGrid Name="Machines" Background="White" BorderThickness="0" HeadersVisibility="Column" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserResizeRows="False" RowHeight="61" ColumnHeaderHeight="39" EnableRowVirtualization="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E5EDF7" RowHeaderWidth="0" HorizontalScrollBarVisibility="Auto">
+       <DataGrid.Resources>
+        <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#EAF0F9"/><Setter Property="Foreground" Value="#465F7E"/><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Padding" Value="12,0"/><Setter Property="BorderThickness" Value="0"/></Style>
+        <Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#E1EEFF"/><Setter Property="Foreground" Value="#183354"/></Trigger></Style.Triggers></Style>
+        <Style TargetType="DataGridRow"><Setter Property="Background" Value="White"/><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#F3F8FF"/></Trigger></Style.Triggers></Style>
+       </DataGrid.Resources>
+       <DataGrid.Columns>
+        <DataGridTemplateColumn Header="Computer" Width="1.3*" MinWidth="174" SortMemberPath="Name">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate>
+          <DockPanel Margin="11,0,5,0" ToolTip="{Binding ComputerTip}">
+           <TextBlock Text="{Binding Icon}" FontFamily="Segoe MDL2 Assets" Foreground="#245FC1" FontSize="18" VerticalAlignment="Center" Margin="1,0,10,0"/>
+           <StackPanel VerticalAlignment="Center"><TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#153355" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="HostLine" Text="{Binding HostLabel}" Foreground="#536B89" FontSize="12" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="AddressLine" Text="{Binding Network.Address}" ToolTip="{Binding Network.AddressDetail}" Foreground="#385D83" FontSize="12" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" Visibility="Collapsed"/></StackPanel>
+          </DockPanel>
+          <DataTemplate.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="Compact"><Setter TargetName="AddressLine" Property="Visibility" Value="Visible"/><Setter TargetName="HostLine" Property="Visibility" Value="Collapsed"/></DataTrigger></DataTemplate.Triggers>
+         </DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="IP address" Width="142" CanUserSort="False">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate>
+          <StackPanel VerticalAlignment="Center" Margin="12,0,1,0" ToolTip="{Binding Network.AddressDetail}">
+           <TextBlock Foreground="#193F68" FontSize="13" Text="{Binding Network.Address}" TextTrimming="CharacterEllipsis"/>
+           <TextBlock Text="{Binding Network.AddressNote}" FontSize="11.5" Foreground="#57718F" Margin="0,3,0,0"/>
+          </StackPanel>
+         </DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Network" Width="106" CanUserSort="False">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate>
+          <Button Tag="CheckNetwork" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="4,0,0,0" Padding="7,8" ToolTipService.ShowDuration="15000" ToolTip="{Binding Network.Tip}" IsEnabled="{Binding CanConnect}" ToolTipService.ShowOnDisabled="True" AutomationProperties.Name="{Binding Network.Label}">
+           <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Ellipse Width="10" Height="10" Fill="{Binding Network.Dot}" Margin="0,0,7,0" VerticalAlignment="Center"/>
+            <TextBlock FontSize="13" FontWeight="SemiBold" Foreground="{Binding Network.Ink}" Text="{Binding Network.Label}" VerticalAlignment="Center"/>
+           </StackPanel>
+          </Button>
+         </DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Signed-in users" Width="167" MinWidth="140" CanUserSort="False">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate>
+          <Button Tag="SessionDetails" HorizontalContentAlignment="Stretch" VerticalAlignment="Center" Margin="2,0" Padding="9,5,3,5" ToolTipService.ShowDuration="25000" ToolTip="{Binding Sessions.Tip}" AutomationProperties.Name="{Binding Sessions.Caption}">
+           <StackPanel VerticalAlignment="Center">
+            <TextBlock Foreground="{Binding Sessions.Ink}" FontWeight="SemiBold" FontSize="13" Text="{Binding Sessions.Caption}" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Foreground="#556E8E" FontSize="12" Margin="0,2,0,0" Text="{Binding Sessions.Summary}" TextTrimming="CharacterEllipsis"/>
+           </StackPanel>
+          </Button>
+         </DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Operating system" Width="*" MinWidth="116" SortMemberPath="OS">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock VerticalAlignment="Center" FontSize="13" Foreground="#365371" Margin="12,0,6,0" Text="{Binding OS}" ToolTip="{Binding OS}" TextTrimming="CharacterEllipsis"/></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="AD account" Width="105" SortMemberPath="Status">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate>
+          <Border HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0" CornerRadius="7" Padding="9,4" Background="{Binding StatusBg}"><TextBlock Text="{Binding Status}" FontWeight="SemiBold" Foreground="{Binding StatusFg}" FontSize="12"/></Border>
+         </DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Desktop" Width="106" CanUserSort="False">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate>
+          <Button Tag="LaunchDesktop" IsEnabled="{Binding CanConnect}" Content="Connect" Background="#E5EEFF" Foreground="#164FA9" FontWeight="SemiBold" FontSize="13" Padding="13,6" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="9,0,0,0" ToolTip="{Binding HostLabel}"/>
+         </DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+       </DataGrid.Columns>
+      </DataGrid>
+      <StackPanel Name="DirectoryNotice" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="495" Margin="20,40,20,10">
+       <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="34" Foreground="#426FC4" HorizontalAlignment="Center" Name="NoticeIcon" Text="&#xE968;"/>
+       <TextBlock TextAlignment="Center" Name="NoticeTitle" FontSize="19" FontWeight="SemiBold" Margin="0,12,0,6" TextWrapping="Wrap"/>
+       <TextBlock TextAlignment="Center" Name="NoticeBody" Foreground="#536B89" TextWrapping="Wrap" LineHeight="21"/>
+       <ProgressBar Name="DirectoryProgress" IsIndeterminate="True" Foreground="#2F71E4" Margin="40,15,40,0" Height="4"/>
+      </StackPanel>
+     </Grid>
+    </Border>
+    <TextBlock Name="DirectoryMessage" Grid.Row="3" Foreground="#536D8B" Margin="1,9,0,9" FontSize="12.5" TextWrapping="Wrap" Text="Click a user for all sessions and IPs. Click a network status to recheck this computer."/>
+    <Border Grid.Row="4" Background="#132A49" CornerRadius="10" Padding="16,13">
+     <DockPanel>
+      <Button DockPanel.Dock="Right" Name="ConnectSelected" Background="#2667DD" Foreground="White" Padding="16,9" Content="Connect selected" FontWeight="SemiBold" VerticalAlignment="Center" IsEnabled="False" ToolTip="Open Remote Desktop for the selected computer (Enter)"/>
+      <StackPanel Margin="0,0,10,0" VerticalAlignment="Center"><TextBlock Name="SelectedName" Foreground="White" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/><TextBlock Name="SelectedPath" Margin="0,3,0,0" Foreground="#BBD2ED" FontSize="12" TextTrimming="CharacterEllipsis"/></StackPanel>
+     </DockPanel>
+    </Border>
+   </Grid>
+  </Grid>
+  <Grid Name="LookupPanel" Grid.Row="1" Grid.RowSpan="4" Background="#F4F7FB" Visibility="Collapsed" Panel.ZIndex="22">
+   <Grid Margin="24,19,24,20">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Margin="0,0,0,16">
+     <Button Name="BackToComputers" DockPanel.Dock="Right" Content="AD computers" Background="White" BorderBrush="#CDD9EB" VerticalAlignment="Center" Padding="13,8" ToolTip="Return to the computer list"/>
+     <StackPanel>
+      <TextBlock Text="Find by username" FontSize="26" FontWeight="SemiBold"/>
+      <TextBlock Text="Active sessions only. Assist and View Only request the user’s permission." Foreground="#536D8B" FontSize="13" Margin="0,4,0,0"/>
+     </StackPanel>
+    </DockPanel>
+    <Border Grid.Row="1" Background="White" BorderBrush="#D6E1EF" CornerRadius="11" BorderThickness="1" Padding="16,13">
+     <StackPanel>
+      <DockPanel>
+       <Button Name="FindNow" Content="Search" DockPanel.Dock="Right" Width="105" Background="#205DCA" FontWeight="SemiBold" Foreground="White" Margin="10,0,0,0" Height="39"/>
+       <ComboBox Name="LookupScope" DockPanel.Dock="Right" Width="165" VerticalContentAlignment="Center" Padding="9,4" Margin="10,0,0,0" SelectedIndex="0" ToolTip="Use the filters on AD computers to narrow the list.">
+        <ComboBoxItem Name="AllTargets">All computers</ComboBoxItem>
+        <ComboBoxItem Name="FilteredTargets">Filtered computers</ComboBoxItem>
+       </ComboBox>
+       <Border BorderBrush="#BDD0E9" BorderThickness="1" CornerRadius="7">
+        <DockPanel>
+         <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="#4672A5"/>
+         <Grid>
+          <TextBlock Text="Enter a Windows username" Name="UserHint" Foreground="#617894" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="10,0,0,0"/>
+          <TextBox Name="SessionQuery" Background="Transparent" BorderThickness="0" MaxLength="256" ToolTip="Exact logon name or DOMAIN\username" AutomationProperties.Name="Windows username"/>
+         </Grid>
+        </DockPanel>
+       </Border>
+      </DockPanel>
+      <TextBlock Name="LookupHelp" Text="Use a logon name such as jsmith or CONTOSO\jsmith. Press Enter to search." Foreground="#536D8B" FontSize="12.5" TextWrapping="Wrap" Margin="0,9,0,0"/>
+     </StackPanel>
+    </Border>
+    <StackPanel Grid.Row="2" Margin="1,13,1,13">
+     <DockPanel><TextBlock Name="UserTotals" DockPanel.Dock="Right" Foreground="#426387" FontSize="13" Margin="8,2,0,0"/><TextBlock Name="UserProgress" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/></DockPanel>
+     <ProgressBar Name="UserBar" Height="4" Background="#DBE5F4" Foreground="#2A70DC" BorderThickness="0" Margin="0,9,0,0"/>
+     <TextBlock Name="UserCoverage" TextWrapping="Wrap" Foreground="#536D8B" Margin="0,7,0,0" FontSize="12.5"/>
+    </StackPanel>
+    <Border Grid.Row="3" CornerRadius="10" Background="White" BorderThickness="1" BorderBrush="#D6E1EF" Padding="1">
+     <Grid>
+      <DataGrid Name="UserResults" Background="White" BorderThickness="0" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" CanUserReorderColumns="False" AutoGenerateColumns="False" RowHeight="65" ColumnHeaderHeight="38" EnableRowVirtualization="True" HorizontalGridLinesBrush="#DFE8F5" GridLinesVisibility="Horizontal">
+       <DataGrid.Resources>
+        <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#EAF0F9"/><Setter Property="Foreground" Value="#465F7E"/><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Padding" Value="12,0"/><Setter Property="BorderThickness" Value="0"/></Style>
+        <Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#E1EEFF"/></Trigger></Style.Triggers></Style>
+       </DataGrid.Resources>
+       <DataGrid.Columns>
+        <DataGridTemplateColumn Header="Computer" SortMemberPath="Computer.Name" Width="1.35*" MinWidth="106">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate>
+          <StackPanel VerticalAlignment="Center" Margin="12,0,3,0" ToolTip="{Binding Computer.ComputerTip}">
+           <TextBlock Text="{Binding Computer.Name}" TextTrimming="CharacterEllipsis" Foreground="#153355" FontWeight="SemiBold"/>
+           <TextBlock Text="{Binding Computer.Host}" TextTrimming="CharacterEllipsis" FontSize="12" Margin="0,3,0,0" Foreground="#536B89"/>
+          </StackPanel>
+         </DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Account" SortMemberPath="Account" Width="1.1*" MinWidth="117">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate>
+          <StackPanel VerticalAlignment="Center" Margin="12,0,4,0" ToolTip="{Binding Account}">
+           <TextBlock Text="{Binding Account}" TextTrimming="CharacterEllipsis" Foreground="#183952" FontWeight="SemiBold"/>
+           <TextBlock Text="{Binding Station}" TextTrimming="CharacterEllipsis" FontSize="12" Margin="0,3,0,0" Foreground="#536B89"/>
+          </StackPanel>
+         </DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Session" SortMemberPath="State" Width="*" MinWidth="99">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate>
+          <StackPanel VerticalAlignment="Center" Margin="12,0,3,0">
+           <TextBlock Text="{Binding State}" FontWeight="SemiBold" Foreground="#0A7356"/>
+           <TextBlock Text="{Binding Checked}" ToolTip="Time of last session check" Foreground="#536B89" FontSize="12" Margin="0,3,0,0"/>
+          </StackPanel>
+         </DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Actions" CanUserSort="False" Width="243">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate>
+          <StackPanel Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">
+           <Button Tag="AssistMatch" Content="Assist" Background="#096A60" Foreground="White" FontSize="13" FontWeight="SemiBold" Padding="9,7" IsEnabled="{Binding CanAssist}" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding AssistTip}"/>
+           <Button Tag="ViewMatch" Content="View Only" Background="#F5F9FF" BorderBrush="#A5C4EE" Foreground="#174C92" FontSize="13" FontWeight="SemiBold" Margin="6,0,0,0" Padding="9,7" IsEnabled="{Binding CanAssist}" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding ViewTip}"/>
+           <Button Tag="ConnectMatch" Content="Connect" Background="#F1F4F8" FontWeight="SemiBold" Foreground="#304862" FontSize="13" Margin="8,0,0,0" Padding="8,7" ToolTip="Open a separate Remote Desktop sign-in. This may interrupt the user."/>
+          </StackPanel>
+         </DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+       </DataGrid.Columns>
+      </DataGrid>
+      <StackPanel Name="UserEmpty" VerticalAlignment="Center" Margin="18,38,18,4" MaxWidth="495">
+       <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Center" FontSize="27" Foreground="#426FC4"/>
+       <TextBlock Name="UserEmptyTitle" FontSize="18" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,5"/>
+       <TextBlock Name="UserEmptyBody" TextAlignment="Center" TextWrapping="Wrap" Foreground="#536B89"/>
+      </StackPanel>
+     </Grid>
+    </Border>
+    <Border Grid.Row="4" Margin="0,12,0,0" Background="#132A49" CornerRadius="9" Padding="16,12">
+     <DockPanel>
+      <Button Name="CheckAssist" DockPanel.Dock="Right" Content="Check Assist" IsEnabled="False" VerticalAlignment="Center" ToolTipService.ShowOnDisabled="True" ToolTip="Select an active session first." Background="#E1EDFF" FontWeight="SemiBold" Foreground="#15458C" Margin="12,0,0,0" Padding="12,7"/>
+      <TextBlock Name="UserNote" Foreground="#E0ECFE" TextWrapping="Wrap" FontSize="13" VerticalAlignment="Center"/>
+     </DockPanel>
+    </Border>
+   </Grid>
+  </Grid>
+ </Grid>
+</Grid>
+</Window>
