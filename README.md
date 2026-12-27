@@ -1,8 +1,18 @@
-# powershellGUI 3.0
+# powershellGUI 3.1
 
 A portable, offline Windows console for 53 built-in administrative tasks and your own trusted PowerShell buttons.
 
-Version 3.0 adds a PowerShell 7 engine selector and keeps RDP session shadowing for Assist and View Only. Both actions request the remote user’s permission.
+Version 3.1 adds optional GitHub update checks. PowerShell 7 support and consent-based RDP session shadowing remain available.
+
+## Check for updates
+
+Select **Check for updates** below the PowerShell selector. The app compares its installed version with the latest stable release on GitHub. If a newer version is available, select **View release on GitHub** to read the notes and choose whether to download it. The app never downloads or runs a replacement automatically.
+
+Select **Check GitHub on startup** for one background check each time you open the dashboard. This option starts off. Clear it to return to manual checks. The choice is stored per Windows profile in `%LOCALAPPDATA%\powershellGUI\updates.txt`. An offline PC can keep using the app. Retry the check when connected.
+
+Checks use HTTPS to request public release metadata from `api.github.com`. GitHub sees the connection's public IP and a generic app identifier. The checker sends no credentials, installed version, domain settings, computer list, usernames or commands. **Ask offline** continues to work locally.
+
+If you use 3.0 or earlier, download 3.1 manually once. Verify the file below, close the old app and open the new executable. Keep your existing Windows profile to reuse its settings and custom buttons.
 
 ## Download and verify
 
@@ -22,7 +32,9 @@ The checksum checks file integrity. The executable is unsigned and requests admi
 
 [Build powershellGUI](https://github.com/bubbatolliver-tech/powershellGUI/actions/workflows/build.yml) compiles every push to `main` and every pushed tag starting with `v`. A successful build provides a **powershellGUI-win-x64** artifact with the executable and checksum for 30 days. It checks the architecture, version and administrator manifest. Run `test.cmd` locally for the full Windows and RSAT tests.
 
-To publish a new version, update the assembly and file versions in `powershellGUI.cs`, the version in `app.manifest`, the labels in `Main.xaml` and the README. Test and push the changes to `main`. In **Actions**, choose **Build powershellGUI** and **Run workflow** on `main`. Enter a new matching tag such as `v3.1` for version `3.1.0.0` and a release summary. The workflow creates the tag and publishes the verified files. Leave the tag field empty for a build without publication.
+To publish a new version, update the assembly and file versions in `powershellGUI.cs`, the version in `app.manifest`, the labels in `Main.xaml` and the README. Test and push the changes to `main`. In **Actions**, choose **Build powershellGUI** and **Run workflow** on `main`. Enter a new matching tag such as `v3.2` for version `3.2.0.0` and a release summary. The workflow creates the tag and publishes the verified files. Leave the tag field empty for a build without publication.
+
+Every build runs `test.cmd --updates` against simulated release data. Release builds also use `Tests.exe --live-updates` to confirm that the compiled checker can read the public GitHub release endpoint before publishing.
 
 ## Build and start
 
@@ -45,7 +57,7 @@ Close the older app and open **powershellGUI.exe**. For each settings file, powe
 
 ## Administrator startup
 
-Double-click the executable. Windows may ask for approval or credentials for an authorized administrator. If you cancel, powershellGUI stays closed. When the app opens, look for **Administrator** under the Windows account at the lower left. If you use a shortcut, update it to point to version 3.0.
+Double-click the executable. Windows may ask for approval or credentials for an authorized administrator. If you cancel, powershellGUI stays closed. When the app opens, look for **Administrator** under the Windows account at the lower left. If you use a shortcut, update it to point to version 3.1.
 
 All PowerShell tasks and custom scripts run with powershellGUI's elevated privileges. Only run scripts you trust. If you provide credentials for a different account, verify the name at the lower left, the saved target and the account's domain permissions before running commands. powershellGUI uses that account's profile and settings. Local administrator rights alone do not grant domain access or authorize remote support.
 

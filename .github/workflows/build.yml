@@ -26,9 +26,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Compile Windows x64
+      - name: Compile Windows x64 and test update checks offline
         shell: cmd
-        run: call build.cmd
+        run: call test.cmd --updates
+      - name: Check the live GitHub release API before publishing
+        if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+        shell: cmd
+        run: Tests.exe --live-updates
       - name: Verify binary and compute SHA-256
         shell: pwsh
         env:

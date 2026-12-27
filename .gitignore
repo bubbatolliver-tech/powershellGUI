@@ -16,6 +16,7 @@ obj/
 preferences.txt
 buttons.xml
 engine.txt
+updates.txt
 GPO-Backups/
 .env
 .env.*

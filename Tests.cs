@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Windows.Threading;
 using System.Security.Principal;
 using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 using PowerShellGuiApp;
 class Tests {
  static Dashboard dash;
@@ -489,8 +490,77 @@ class Tests {
   }finally{Directory.Delete(old);Directory.Delete(current);Directory.Delete(root);}
   Console.WriteLine("Verified previous preference and button lookup with separate synthetic profiles.");
  }
- [STAThread]static int Main(){
+ static GitHubRelease FakeRelease(string tag,bool draft=false,bool preview=false){
+  string json="{\"draft\":"+(draft?"true":"false")+",\"prerelease\":"+(preview?"true":"false")+
+   ",\"html_url\":\"https://example.invalid/untrusted\",\"tag_name\":\""+tag+"\"}";
+  using(var data=new MemoryStream(System.Text.Encoding.UTF8.GetBytes(json)))return GitHubRelease.Parse(data);
+ }
+ static void TestUpdates(Dashboard ui){
+  var check=(Button)ui.Win.FindName("CheckUpdates");
+  var automatic=(CheckBox)ui.Win.FindName("AutoUpdates");
+  var link=(Button)ui.Win.FindName("OpenRelease");
+  var note=(TextBlock)ui.Win.FindName("UpdateStatus");
+  var savedFetch=ui.FetchRelease;
+  var savedVisit=ui.VisitRelease;
+  int requests=0;
+  string opened=null;
+  var preference=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".txt");
   try{
+   if(Dashboard.StartupEnabled(preference))throw new Exception("Unexpected startup request");
+   File.WriteAllText(preference,"enabled");
+   if(!Dashboard.StartupEnabled(preference))throw new Exception("Update preference ignored");
+   File.WriteAllText(preference,"invalid");
+   if(Dashboard.StartupEnabled(preference))throw new Exception("Unexpected opt-in");
+   if(FakeRelease("v3.10").Number<=FakeRelease("v3.9.99").Number||
+      FakeRelease("v3.1").Number!=FakeRelease("v3.1.0.0").Number||
+      FakeRelease("v3.1.1").Number<=FakeRelease("v3.1").Number)throw new Exception("Version ordering");
+   foreach(string bad in new[]{"v2","v3.2-rc.1","v3.4/../../","v1.2?next","v1.2.3.4.5","v2.3\\n","draft","preview"}){
+    try{
+     FakeRelease(bad=="draft"||bad=="preview"?"v5.0":bad,bad=="draft",bad=="preview");
+     throw new Exception("Accepted invalid release "+bad);
+    }catch(InvalidDataException){}
+   }
+   ui.VisitRelease=url=>opened=url;
+   ui.FetchRelease=token=>{requests++;return Task.FromResult(FakeRelease("v99.10"));};
+   ui.CheckOnStartup(null,EventArgs.Empty);
+   if(requests!=0||automatic.IsChecked!=false)throw new Exception("Update checks must default off");
+   automatic.IsChecked=true;
+   ui.CheckOnStartup(null,EventArgs.Empty);
+   if(requests!=1||opened!=null||link.Visibility!=Visibility.Visible||!note.Text.Contains("99.10"))throw new Exception("Startup update notification");
+   link.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   if(opened!="https://github.com/bubbatolliver-tech/powershellGUI/releases/tag/v99.10")throw new Exception("Unexpected browser destination");
+   automatic.IsChecked=false;
+   ui.FetchRelease=token=>Task.FromResult(FakeRelease("v"+GitHubRelease.Installed));
+   check.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   if(!note.Text.Contains("Up to date")||link.Visibility!=Visibility.Collapsed)throw new Exception("Current release check");
+   ui.FetchRelease=token=>Task.FromResult(FakeRelease("v1.0"));
+   ui.CheckForUpdates().GetAwaiter().GetResult();
+   if(!note.Text.Contains("newer")||link.Visibility!=Visibility.Collapsed)throw new Exception("Downgrade offered");
+   foreach(var error in new Exception[]{new IOException(),new TaskCanceledException(),new GitHubRelease.LimitedException(),new InvalidDataException()}){
+    ui.FetchRelease=token=>{throw error;};
+    ui.CheckForUpdates().GetAwaiter().GetResult();
+    if(!check.IsEnabled||link.Visibility!=Visibility.Collapsed||note.Visibility!=Visibility.Visible||
+       note.Text.Contains("Up to date")||note.Text.Contains("newer"))throw new Exception("Failure did not allow retry");
+   }
+   Console.WriteLine("Update controls, offline default, version checks, trusted links and failure recovery passed.");
+  }finally{
+   ui.FetchRelease=savedFetch;ui.VisitRelease=savedVisit;
+   automatic.IsChecked=false;note.Visibility=Visibility.Collapsed;
+   if(File.Exists(preference))File.Delete(preference);
+  }
+ }
+ [STAThread]static int Main(string[] args){
+  try{
+   if(args.Length==1 && args[0]=="--live-updates"){
+    var latest=GitHubRelease.Latest(System.Threading.CancellationToken.None).GetAwaiter().GetResult();
+    Console.WriteLine("GitHub latest stable release: "+latest.Tag+" at "+latest.Url);
+    return 0;
+   }
+   if(args.Length==1 && args[0]=="--updates"){
+    new Application();
+    TestUpdates(new Dashboard(false));
+    return 0;
+   }
    TestSessions();TestNetwork();var jobs=Job.Catalog();Console.WriteLine(jobs.Count+" commands");
    TestEngines(jobs);
    var native=new List<string>();
@@ -565,6 +635,7 @@ class Tests {
     try{Job.Quote(text);throw new Exception("Expected rejection.");}catch(ArgumentException){}
    }
    var app=new Application();dash=new Dashboard(false);
+   TestUpdates(dash);
    ((TextBlock)dash.Win.FindName("Account")).Text="Windows user";
    var engineBox=(ComboBox)dash.Win.FindName("EngineChoice");
    if(!dash.Win.Title.StartsWith("powershellGUI")||engineBox.SelectedItem!=(ShellEngine.Core??ShellEngine.Desktop))throw new Exception("Startup or branding");

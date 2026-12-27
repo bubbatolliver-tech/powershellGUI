@@ -17,8 +17,8 @@ using System.Windows.Threading;
 using Microsoft.Win32;
 [assembly: AssemblyTitle("powershellGUI")]
 [assembly: AssemblyProduct("powershellGUI")]
-[assembly: AssemblyFileVersion("3.0.0.0")]
-[assembly: AssemblyVersion("3.0.0.0")]
+[assembly: AssemblyFileVersion("3.1.0.0")]
+[assembly: AssemblyVersion("3.1.0.0")]
 namespace PowerShellGuiApp {
 public class Runner {
  readonly ShellEngine engine;
@@ -119,6 +119,7 @@ public partial class Dashboard {
    Win.Icon=icons.Frames.OrderByDescending(frame=>frame.PixelWidth).First();
   }
   InitEngine(usePrefs);
+  InitUpdates(usePrefs);
   if(usePrefs)LoadPersonal();
   if(usePrefs)try{
    string readConfig=UserData.ReadPath(config);
