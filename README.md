@@ -4,6 +4,26 @@ A portable, offline Windows console for 53 built-in administrative tasks and you
 
 Version 3.0 adds a PowerShell 7 engine selector and keeps RDP session shadowing for Assist and View Only. Both actions request the remote user’s permission.
 
+## Download and verify
+
+Get **powershellGUI.exe** and **SHA256SUMS.txt** from the [latest release](https://github.com/bubbatolliver-tech/powershellGUI/releases/latest). In the download folder, run this PowerShell check before opening the app.
+
+```powershell
+$expected = ((Get-Content .\SHA256SUMS.txt -Raw) -split '\s+')[0]
+if ((Get-FileHash .\powershellGUI.exe -Algorithm SHA256).Hash -ne $expected) {
+    throw 'Checksum mismatch. Do not run this file.'
+}
+'Checksum matches.'
+```
+
+The checksum checks file integrity. The executable is unsigned and requests administrator privileges. Follow your organization's application approval process. See **First run** below for setup.
+
+## Automated builds and releases
+
+[Build powershellGUI](https://github.com/bubbatolliver-tech/powershellGUI/actions/workflows/build.yml) compiles every push to `main` and every pushed tag starting with `v`. A successful build provides a **powershellGUI-win-x64** artifact with the executable and checksum for 30 days. It checks the architecture, version and administrator manifest. Run `test.cmd` locally for the full Windows and RSAT tests.
+
+To publish a new version, update the assembly and file versions in `powershellGUI.cs`, the version in `app.manifest`, the labels in `Main.xaml` and the README. Test and push the changes to `main`. In **Actions**, choose **Build powershellGUI** and **Run workflow** on `main`. Enter a new matching tag such as `v3.1` for version `3.1.0.0` and a release summary. The workflow creates the tag and publishes the verified files. Leave the tag field empty for a build without publication.
+
 ## Build and start
 
 From a Windows x64 checkout, run **build.cmd** in the project root. Open **powershellGUI.exe**, review the administrator prompt and choose **Edit target**. The placeholder domain is intentionally unreachable. Set your own DNS domain and controller locally. Run **This PC → Check setup** to check the installed modules and controller name. See **Source and verification** for the test suite.
